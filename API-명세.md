@@ -207,7 +207,6 @@ Delete : products/{productId}
 #### Request Param
 |Name|Type|Mandatory|Example|Default|Description|
 |---|---|---|---|---|---|
-|id|Long|Yes|products/1||제품번호|
 |id|Long|Y|1||제거할 제품 번호|
 
 #### Request Body
