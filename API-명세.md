@@ -1,3 +1,34 @@
+## 카테고리
+Get : category
+
+#### Request Param
+|Name|Type|Mandatory|Example|Default|Description|
+|---|---|---|---|---|---|
+
+#### Request Body
+|Name|Type|Mandatory|Example|Default|Description|
+|---|---|---|---|---|---|
+
+#### Response Body
+|Name|Type|Mandatory|Example|Default|Description|
+|---|---|---|---|---|---|
+|Category|||||카테고리|
+|id|Long|Y|1||번호|
+|name|String|Y|상의||이름|
+|code|String|Y|A||코드|
+|||||||
+|CategoryItem|||||상세카테고리|
+|id|Long|Y|1||번호|
+|name|String|Y|맨투맨||이름|
+|code|String|Y|02||코드|
+|parentCode|String|Y|A||상위 코드|
+
+#### Response Param
+|Name|Type|Mandatory|Example|Default|Description|
+|---|---|---|---|---|---|
+
+***
+
 ## 제품 단일 조회
 Get : products/{productId}
 
