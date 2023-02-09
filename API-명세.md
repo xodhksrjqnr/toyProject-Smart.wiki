@@ -330,7 +330,7 @@ Get : orders (Cookie로 회원 정보 조회)
 ***
 
 ## 주문 등록
-Get : orders (Cookie로 회원 정보 조회)
+Post : orders (Cookie로 회원 정보 조회)
 
 #### Request Param
 |Name|Type|Mandatory|Example|Default|Description|
