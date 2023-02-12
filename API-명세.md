@@ -22,7 +22,7 @@ Request Body
 |birthday|string|사용자의 생년월일|N|
 |phoneNumber|string|사용자의 전화번호|N|
 
-Response
+Response Body
 
 회원가입 성공
 ```JSON
@@ -39,7 +39,7 @@ Request Body
 |nickName|string|사용자의 아이디|Y|
 |password|string|사용자의 비밀번호|Y|
 
-Response
+Response Body
 ```JSON
 {
     "nickName": "test",
@@ -57,7 +57,7 @@ Request Header
 |---|---|---|
 |Authorization|사용자의 loginToken|Y|
 
-Response
+Response Body
 
 로그아웃 성공
 ```JSON
@@ -73,7 +73,7 @@ Request Body
 |---|---|---|---|
 |email|string|사용자의 이메일|Y|
 
-Response
+Response Body
 
 이메일 인증 성공
 ```JSON
@@ -89,7 +89,7 @@ Request Body
 |---|---|---|---|
 |email|string|사용자의 이메일|Y|
 
-Response
+Response Body
 
 이메일 인증 성공
 ```JSON
@@ -106,7 +106,7 @@ Request Body
 |email|string|사용자의 이메일|Y|
 |nickName|string|사용자의 아이디|Y|
 
-Response
+Response Body
 
 이메일, 아이디 인증 성공
 ```JSON
@@ -122,7 +122,7 @@ Request Header
 |---|---|---|
 |Authorization|사용자의 refreshToken|Y|
 
-Response
+Response Body
 
 ``` JSON
 {
