@@ -368,9 +368,9 @@
 |---|---|---------|---|
 |nickName|String| 회원 아이디  |Y|
 |password|String| 회원 비밀번호 |Y|
-|email|String| 회원 이메일 |Y|
+|email|String| 회원 이메일, email 형식 |Y|
 |birthday|String| 회원 생년월일 |N|
-|phoneNumber|String| 회원 전화번호 |N|
+|phoneNumber|String| 회원 전화번호, 010-XXXX-XXXX 형식 |N|
 
 #### Response
 ```JSON
