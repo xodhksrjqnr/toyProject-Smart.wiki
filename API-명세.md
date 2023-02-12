@@ -576,6 +576,11 @@
 ]
 ```
 
+#### Result Code
+|Code|Message| Description |
+|---|---|-------------|
+|-|-| -           |
+
 ### **주문 등록 POST /orders**
 - 클라이언트에서 장바구니 제품을 바디에, 사용자의 로그인 토큰을 인증 헤더로 보내줍니다.
 
@@ -593,6 +598,11 @@
 ```JSON
 status 200
 ```
+
+#### Result Code
+|Code|Message| Description |
+|---|---|-------------|
+|-|-| -           |
 
 ### **주문 취소 POST /orders/cancel**
 - 클라이언트에서 주문 제품 번호와 사유를 보내줍니다.
@@ -613,6 +623,11 @@ status 200
 status 200
 ```
 
+#### Result Code
+|Code|Message| Description |
+|---|---|-------------|
+|-|-| -           |
+
 ### **주문 환불 POST /orders/refund**
 - 클라이언트에서 클라이언트에서 주문 제품 번호와 사유를 보내줍니다.
 
@@ -631,3 +646,8 @@ status 200
 ```JSON
 status 200
 ```
+
+#### Result Code
+|Code|Message| Description |
+|---|---|-------------|
+|-|-| -           |
