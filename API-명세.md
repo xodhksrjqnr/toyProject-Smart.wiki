@@ -1,11 +1,16 @@
 ## Category
 
-|API| Descriptions            |
-|---|----------------|
-| GET /category |카테고리 전체 조회|
+| API               | Descriptions            |
+|-------------------|----------------|
+| **GET** /category |카테고리 전체 조회|
 
 ### 카테고리 전체 조회 GET /category
 - 유효한 전체 카테고리 정보를 조회합니다.
+
+#### Request Header
+| Header | Description | Mandatory |
+|--------|-------------|-----------|
+| -      | -           | -         |
 
 #### Request Parameters
 |Parameter|Type|Description| Mandatory |
@@ -15,27 +20,27 @@
 #### Response
 ```json
 [
-    {
-        "category": {
-            "id": 1,
-            "name": "상의",
-            "code": "A"
-        },
-        "categoryItem": [
-            {
-                "id": 1,
-                "name": "후드 티셔츠",
-                "code": "01",
-                "parentCode": "A"
-            },
-            {
-                "id": 2,
-                "name": "맨투맨",
-                "code": "02",
-                "parentCode": "A"
-            }
-        ]
-    }, ...
+  {
+    "category": {
+      "id": 1,
+      "name": "상의",
+      "code": "A"
+    },
+    "categoryItem": [
+      {
+        "id": 1,
+        "name": "후드 티셔츠",
+        "code": "01",
+        "parentCode": "A"
+      },
+      {
+        "id": 2,
+        "name": "맨투맨",
+        "code": "02",
+        "parentCode": "A"
+      }
+    ]
+  }, ...
 ]
 ```
 
@@ -47,17 +52,22 @@
 ***
 
 ## Products
-|API| Descriptions            |
-|---|----------------|
-|GET /products/{productId}|제품 단일 조회|
-|GET /products?page={}&size={}&sort={}|제품 전체 조회|
-|GET /products?page={}&size={}&sort={}&search={}&code={}|제품 리스트 필터 조회|
-|POST /products|제품 등록|
-|POST /products|제품 수정|
-|POST /products/{productId}/delete|제품 삭제|
+| API                                                         | Descriptions            |
+|-------------------------------------------------------------|----------------|
+| **GET** /products/{productId}                               |제품 단일 조회|
+| **GET** /products?page={}&size={}&sort={}                   |제품 전체 조회|
+| **GET** /products?page={}&size={}&sort={}&search={}&code={} |제품 리스트 필터 조회|
+| **POST** /products                                          |제품 등록|
+| **POST** /products                                          |제품 수정|
+| **POST** /products/{productId}/delete                       |제품 삭제|
 
 ### 제품 단일 조회 GET /products{productId}
 - 제품의 id를 이용해 제품 하나의 상세 정보를 조회합니다.
+
+#### Request Header
+| Header | Description | Mandatory |
+|--------|-------------|-----------|
+| -      | -           | -         |
 
 #### Request Parameters
 |Parameter|Type|Description| Mandatory |
@@ -87,6 +97,11 @@
 
 ### 제품 전체 조회 GET /products?page={}&size={}&sort={}
 - 페이지 번호, 페이지에 표시할 개수, 정렬 기준을 이용해 size만큼의 제품 정보와 유효한 페이지 정보를 조회합니다.
+
+#### Request Header
+| Header | Description | Mandatory |
+|--------|-------------|-----------|
+| -      | -           | -         |
 
 #### Request Parameters
 |Parameter|Type| Description    | Mandatory |
@@ -169,6 +184,11 @@
 
 ### 제품 필터 조회 GET /products?page={}&size={}&sort={}&search={}&code={}
 - 제품 전체 조회에 검색어와 카테고리 정보가 추가된 형태입니다. 제품 정보 조회시 검색어와 카테고리 정보를 반영합니다.
+
+#### Request Header
+| Header | Description | Mandatory |
+|--------|-------------|-----------|
+| -      | -           | -         |
 
 #### Request Parameters
 |Parameter|Type| Description    | Mandatory |
@@ -255,6 +275,11 @@
 ### 제품 등록 POST /products
 - 제품 정보를 등록합니다.
 
+#### Request Header
+| Header | Description | Mandatory |
+|--------|-------------|-----------|
+| -      | -           | -         |
+
 #### Request Parameters
 |Parameter|Type| Description    | Mandatory |
 |---|---|----------------|-----------|
@@ -285,6 +310,11 @@
 ### 제품 수정 POST /products/update
 - 제품 정보를 수정합니다.
 
+#### Request Header
+| Header | Description | Mandatory |
+|--------|-------------|-----------|
+| -      | -           | -         |
+
 #### Request Parameters
 |Parameter|Type| Description    | Mandatory |
 |---|---|----------------|-----------|
@@ -314,45 +344,63 @@
 -------
 
 ## Members
-|API|Description|
-|---|---|
-|**POST** /members/create|회원가입|
-|**POST** /members/login|로그인|
-|**POST** /members/logout|로그아웃|
-|**POST** /members/certificate/email|이메일 인증|
-|**POST** /members/certificate/nickName|아이디 찾기|
-|**POST** /members/certificate/password|비밀번호 찾기|
-|**POST** /members/refresh|토큰 재발행|
+| API                                    |Description|
+|----------------------------------------|---|
+| **POST** /members/create               |회원가입|
+| **POST** /members/login                |로그인|
+| **POST** /members/logout               |로그아웃|
+| **POST** /members/certificate/email    |이메일 인증|
+| **POST** /members/certificate/nickname |아이디 찾기|
+| **POST** /members/certificate/password |비밀번호 찾기|
+| **POST** /members/refresh              |토큰 재발행|
 
 ### **회원 가입 POST /members/create**
 
-- 클라이언트에서 사용자의 아이디, 비밀번호, 이메일, 생년월일, 전화번호를 보내줍니다.
+- 클라이언트에서 회원의 아이디, 비밀번호, 이메일, 생년월일, 전화번호를 보내줍니다.
+
+#### Request Header
+| Header | Description | Mandatory |
+|--------|-------------|-----------|
+| -      | -           | -         |
 
 #### Request Parameters
-|Body|Type|Description|Mandatory|
-|---|---|---|---|
-|nickName|String|사용자의 아이디|Y|
-|password|String|사용자의 비밀번호|Y|
-|email|String|사용자의 이메일|Y|
-|birthday|String|사용자의 생년월일|N|
-|phoneNumber|String|사용자의 전화번호|N|
+|Parameters|Type| Description |Mandatory|
+|---|---|---------|---|
+|nickName|String| 회원 아이디  |Y|
+|password|String| 회원 비밀번호 |Y|
+|email|String| 회원 이메일 |Y|
+|birthday|String| 회원 생년월일 |N|
+|phoneNumber|String| 회원 전화번호 |N|
 
 #### Response
-
-회원가입 성공
 ```JSON
-status 201
 ```
+
+#### Result Code
+|Code|Message|Description|
+|---|---|--|
+|200|-|회원가입 성공|
+|400|아이디를 입력해야합니다.|회원 등록 정보 오류|
+|400|이메일을 입력해야합니다.|회원 등록 정보 오류|
+|400|이메일 형식이 잘못되었습니다.|회원 등록 정보 오류|
+|400|패스워드를 입력해야합니다.|회원 등록 정보 오류|
+|400|핸드폰 번호 형식이 잘못되었습니다.|회원 등록 정보 오류|
+|400|중복된 회원 아이디입니다.|회원 등록 정보 오류|
 
 ### **로그인 POST /members/login**
 
-- 클라이언트에서 사용자의 아이디, 비밀번호를 보내주고, 서버에서 토큰을 클라이언트로 보냅니다.
+- 클라이언트에서 회원의 아이디, 비밀번호를 보내주고, 서버에서 토큰을 클라이언트로 보냅니다.
+
+#### Request Header
+| Header | Description | Mandatory |
+|--------|-------------|-----------|
+| -      | -           | -         |
 
 #### Request Parameters
-|Body|Type|Description|Mandatory|
-|---|---|---|---|
-|nickName|String|사용자의 아이디|Y|
-|password|String|사용자의 비밀번호|Y|
+|Parameters|Type| Description |Mandatory|
+|---|---|-----------|---|
+|nickName|String| 회원 아이디    |Y|
+|password|String| 회원 비밀번호 |Y|
 
 #### Response
 ```JSON
@@ -363,14 +411,20 @@ status 201
 }
 ```
 
+#### Result Code
+|Code|Message| Description  |
+|---|---|--------------|
+|200|-| 로그인 성공       |
+|404|존재하지 않는 회원입니다.| 로그인 입력 정보 오류 |
+
 ### **로그아웃 POST /members/logout**
 
-- 클라이언트에서 사용자의 로그인 토큰을 인증 헤더에 보내줍니다.
+- 클라이언트에서 회원의 로그인 토큰을 인증 헤더에 보내줍니다.
 
 #### Request Header
-|Header|Description|Mandatory|
-|---|---|---|
-|Authorization|사용자의 loginToken|Y|
+|Header| Description             |Mandatory|
+|---|-------------------------|---|
+|Authorization| <type> + 회원의 loginToken |Y|
 
 #### Request Parameters
 |Parameter|Type|Description| Mandatory |
@@ -378,69 +432,83 @@ status 201
 |-|-|-| -         |
 
 #### Response
-
-로그아웃 성공
 ```JSON
-status 200
 ```
+
+#### Result Code
+| Code |Message| Description |
+|------|---|-------------|
+| 200  |-| 로그아웃 성공     |
+| 401  |JWT가 만료되었습니다.| JWT 인증 오류 |
+| 401  | JWT의 내용이 잘못되었습니다. | JWT 인증 오류 |
+| 401  | JWT가 존재하지 않습니다. | JWT 인증 오류 |
 
 ### **이메일 인증 POST /members/certificate/email**
 
-- 클라이언트에서 사용자의 이메일을 보내줍니다.
+- 클라이언트에서 회원의 이메일을 보내줍니다.
 
 #### Request Parameters
-|Body|Type|Description|Mandatory|
-|---|---|---|---|
-|email|String|사용자의 이메일|Y|
+|Parameters|Type| Description |Mandatory|
+|---|---|------------|---|
+|email|String| 회원 이메일     |Y|
 
 #### Response
-
-이메일 인증 성공
 ```JSON
-status 200
 ```
+
+#### Result Code
+| Code | Message   | Description |
+|------|-----------|-------------|
+| 200  | -         | 이메일 인증 성공    |
+| 400  |이미 가입된 이메일입니다.| 이메일 인증 오류 |
 
 ### **아이디 찾기 POST /members/certificate/nickName**
 
-- 클라이언트에서 사용자의 이메일을 보내줍니다.
+- 클라이언트에서 회원의 이메일을 보내줍니다.
 
 #### Request Parameters
-|Body|Type|Description|Mandatory|
-|---|---|---|---|
-|email|String|사용자의 이메일|Y|
+|Parameters|Type| Description |Mandatory|
+|---|---|------------|---|
+|email|String| 회원 이메일     |Y|
 
 #### Response
-
-이메일 인증 성공
 ```JSON
-status 200
 ```
+
+#### Result Code
+| Code | Message   | Description  |
+|------|-----------|--------------|
+| 200  | -         | 아이디 찾기 성공    |
+| 404  |유효하지 않은 이메일입니다.| 이메일 입력 정보 오류 |
 
 ### **비밀번호 찾기 POST /members/certificate/password**
 
-- 클라이언트에서 사용자의 이메일과 아이디를 보내줍니다.
+- 클라이언트에서 회원의 이메일과 아이디를 보내줍니다.
 
 #### Request Parameters
-|Body|Type|Description|Mandatory|
-|---|---|---|---|
-|email|String|사용자의 이메일|Y|
-|nickName|String|사용자의 아이디|Y|
+|Parameters|Type| Description |Mandatory|
+|---|---|-----------|---|
+|email|String| 회원 이메일    |Y|
+|nickName|String| 회원 아이디  |Y|
 
 #### Response
-
-이메일, 아이디 인증 성공
 ```JSON
-status 200
 ```
+
+#### Result Code
+| Code | Message   | Description |
+|------|-----------|-------------|
+| 200  | -         | 비밀번호 찾기 성공  |
+| 404  |존재하지 않는 회원입니다.| 회원 입력 정보 오류 |
 
 ### **토큰 재발행 POST /members/refresh**
 
-- 클라이언트에서 사용자의 리프레시 토큰을 인증 헤더에 보내줍니다.
+- 클라이언트에서 회원의 리프레시 토큰을 인증 헤더에 보내줍니다.
 
 #### Request Header
-|Header|Description|Mandatory|
-|---|---|---|
-|Authorization|사용자의 refreshToken|Y|
+|Header| Description               |Mandatory|
+|---|---------------------------|---|
+|Authorization| <type> + 회원의 refreshToken |Y|
 
 #### Request Parameters
 |Parameter|Type|Description| Mandatory |
@@ -448,7 +516,6 @@ status 200
 |-|-|-| -         |
 
 #### Response
-
 ``` JSON
 {
     "nickName": "test",
@@ -457,7 +524,14 @@ status 200
 }
 ```
 
-----------
+#### Result Code
+| Code | Message   | Description  |
+|------|-----------|--------------|
+| 200  | -         | JWT 재발행 성공   |
+| 401  |JWT가 만료되었습니다.| JWT 인증 오류    |
+| 401  | JWT의 내용이 잘못되었습니다. | JWT 인증 오류    |
+| 401  | JWT가 존재하지 않습니다. | JWT 인증 오류    |
+|404|존재하지 않는 회원입니다.| JWT 저장 정보 오류 |
 
 ## orders
 |API          |Description|
@@ -557,6 +631,3 @@ status 200
 ```JSON
 status 200
 ```
-
-
-
