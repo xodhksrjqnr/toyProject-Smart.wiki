@@ -356,7 +356,7 @@ Request Parameters
 |birthday|String|사용자의 생년월일|N|
 |phoneNumber|String|사용자의 전화번호|N|
 
-Response Body
+Response
 
 회원가입 성공
 ```JSON
@@ -373,7 +373,7 @@ Request Parameters
 |nickName|String|사용자의 아이디|Y|
 |password|String|사용자의 비밀번호|Y|
 
-Response Body
+Response
 ```JSON
 {
     "nickName": "test",
@@ -391,7 +391,7 @@ Request Header
 |---|---|---|
 |Authorization|사용자의 loginToken|Y|
 
-Response Body
+Response
 
 로그아웃 성공
 ```JSON
@@ -407,7 +407,7 @@ Request Parameters
 |---|---|---|---|
 |email|String|사용자의 이메일|Y|
 
-Response Body
+Response
 
 이메일 인증 성공
 ```JSON
@@ -423,7 +423,7 @@ Request Parameters
 |---|---|---|---|
 |email|String|사용자의 이메일|Y|
 
-Response Body
+Response
 
 이메일 인증 성공
 ```JSON
@@ -440,7 +440,7 @@ Request Parameters
 |email|String|사용자의 이메일|Y|
 |nickName|String|사용자의 아이디|Y|
 
-Response Body
+Response
 
 이메일, 아이디 인증 성공
 ```JSON
@@ -456,7 +456,7 @@ Request Header
 |---|---|---|
 |Authorization|사용자의 refreshToken|Y|
 
-Response Body
+Response
 
 ``` JSON
 {
