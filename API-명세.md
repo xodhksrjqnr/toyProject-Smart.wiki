@@ -14,6 +14,7 @@
 ## products
 |URL|Description|
 |---|---|
+|Get /products/filter?page=0&size=20&sort='id,DESC'&search='후드'&code='A'|제품 조회|
 |POST /products|제품 등록|
 |POST /products/update|제품 수정|
 |POST /products/delete|제품 삭제|
