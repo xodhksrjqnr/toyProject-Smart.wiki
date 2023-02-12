@@ -333,7 +333,7 @@
 -------
 
 ## Members
-|URL|Description|
+|API|Description|
 |---|---|
 |**POST** /members/create|회원가입|
 |**POST** /members/login|로그인|
