@@ -132,15 +132,6 @@ Response Body
 }
 ```
 
-Request Body
-|Body|Type|Description|Mandatory|
-|---|---|---|---|
-|nickName|string|사용자의 아이디|Y|
-|password|string|사용자의 비밀번호|Y|
-|email|string|사용자의 이메일|Y|
-|birthday|string|사용자의 생년월일|N|
-|phoneNumber|string|사용자의 아이디|N|
-
 
 
 ------------------
