@@ -608,7 +608,7 @@
 #### Result Code
 | Code | Message   | Description  |
 |------|-----------|--------------|
-| 200  | -         | 주문 목록 조회 성공  |
+| 200  | -         | 주문 등록 성공  |
 | 401  |JWT가 만료되었습니다.| JWT 인증 오류    |
 | 401  | JWT의 내용이 잘못되었습니다. | JWT 인증 오류    |
 | 401  | JWT가 존재하지 않습니다. | JWT 인증 오류    |
@@ -624,7 +624,7 @@
 #### Request Parameters
 |Parameter|Type|Description| Mandatory |
 |---|---|---|-----------|
-|orderItemId|Integer|주문 제품 번호|Y         |
+|orderItemId|Integer|주문 아이템 번호|Y         |
 |reason|String|취소 사유|Y         |
 
 #### Response
