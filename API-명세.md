@@ -1,7 +1,7 @@
 ## Members
 |URL|Description|
 |---|---|
-|**POST** /members/create|회원 가입|
+|**POST** /members/create|회원가입|
 |**POST** /members/login|로그인|
 |**POST** /members/logout|로그아웃|
 |**POST** /members/certificate/email|이메일 인증|
@@ -9,7 +9,128 @@
 |**POST** /members/certificate/password|비밀번호 찾기|
 |**POST** /members/refresh|토큰 재발행|
 
-**회원 가입 POST /members/create**
+- **회원 가입 POST /members/create**
+
+클라이언트에서 사용자의 아이디, 비밀번호, 이메일, 생년월일, 전화번호를 보내줍니다.
+
+Request Body
+|Body|Type|Description|Mandatory|
+|---|---|---|---|
+|nickName|string|사용자의 아이디|Y|
+|password|string|사용자의 비밀번호|Y|
+|email|string|사용자의 이메일|Y|
+|birthday|string|사용자의 생년월일|N|
+|phoneNumber|string|사용자의 전화번호|N|
+
+Response
+
+회원가입 성공
+```JSON
+status 201
+```
+
+- **로그인 POST /members/login**
+
+클라이언트에서 사용자의 아이디, 비밀번호를 보내주고, 서버에서 토큰을 클라이언트로 보냅니다.
+
+Request Body
+|Body|Type|Description|Mandatory|
+|---|---|---|---|
+|nickName|string|사용자의 아이디|Y|
+|password|string|사용자의 비밀번호|Y|
+
+Response
+```JSON
+{
+    "nickName": "test",
+    "loginToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzbWFydCIsImlhdCI6MTY3NjE5NjM2MiwiZXhwIjoxNjc2MTk4MTYyLCJtZW1iZXJJZCI6IjEiLCJuaWNrTmFtZSI6MSwiZW1haWwiOiJ0ZXN0QHRlc3QuY29tIiwicGhvbmVOdW1iZXIiOiIiLCJiaXJ0aGRheSI6IiJ9.ScU4WoN6bexSrVnlNthfpgmE7MsnzmZZljyOhFoYe7g",
+    "refreshToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzbWFydCIsImlhdCI6MTY3NjE5NjM2MiwiZXhwIjoxNjc2MjAzNTYyLCJtZW1iZXJJZCI6IjEifQ.jEkrUcvXTOhg0eOF0GQ7S4pvQwCUtnaziU2fZi3kvGI"
+}
+```
+
+- **로그아웃 POST /members/logout**
+
+클라이언트에서 사용자의 로그인 토큰을 인증 헤더에 보내줍니다.
+
+Request Header
+|Header|Description|Mandatory|
+|---|---|---|
+|Authorization|사용자의 loginToken|Y|
+
+Response
+
+로그아웃 성공
+```JSON
+status 200
+```
+
+- **이메일 인증 POST /members/certificate/email**
+
+클라이언트에서 사용자의 이메일을 보내줍니다.
+
+Request Body
+|Body|Type|Description|Mandatory|
+|---|---|---|---|
+|email|string|사용자의 이메일|Y|
+
+Response
+
+이메일 인증 성공
+```JSON
+status 200
+```
+
+- **아이디 찾기 POST /members/certificate/nickName**
+
+클라이언트에서 사용자의 이메일을 보내줍니다.
+
+Request Body
+|Body|Type|Description|Mandatory|
+|---|---|---|---|
+|email|string|사용자의 이메일|Y|
+
+Response
+
+이메일 인증 성공
+```JSON
+status 200
+```
+
+- **비밀번호 찾기 POST /members/certificate/password**
+
+클라이언트에서 사용자의 이메일과 아이디를 보내줍니다.
+
+Request Body
+|Body|Type|Description|Mandatory|
+|---|---|---|---|
+|email|string|사용자의 이메일|Y|
+|nickName|string|사용자의 아이디|Y|
+
+Response
+
+이메일, 아이디 인증 성공
+```JSON
+status 200
+```
+
+- **토큰 재발행 POST /members/refresh**
+
+클라이언트에서 사용자의 리프레시 토큰을 인증 헤더에 보내줍니다.
+
+Request Header
+|Header|Description|Mandatory|
+|---|---|---|
+|Authorization|사용자의 refreshToken|Y|
+
+Response
+
+``` JSON
+{
+    "nickName": "test",
+    "loginToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzbWFydCIsImlhdCI6MTY3NjE5ODEwNiwiZXhwIjoxNjc2MTk5OTA2LCJtZW1iZXJJZCI6IjIiLCJuaWNrTmFtZSI6MiwiZW1haWwiOiJraGo0MDI4NkBuYXZlci5jb20iLCJwaG9uZU51bWJlciI6IiIsImJpcnRoZGF5IjoiIn0.4tFEcJh9tjxvXwXT-r23HVsqbf_aFI_b3pwd8eyFAdk",
+    "refreshToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzbWFydCIsImlhdCI6MTY3NjE5ODEwNiwiZXhwIjoxNjc2MjA1MzA2LCJtZW1iZXJJZCI6IjIifQ.vg4e0ZvvfroIIHctcizH6hTU2lnnRpa3BHwmfNDD7MU"
+}
+```
 
 Request Body
 |Body|Type|Description|Mandatory|
