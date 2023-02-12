@@ -9,6 +9,14 @@
 |POST /members/certificate/password|비밀번호 찾기|
 |POST /members/refresh|토큰 재발행|
 
+------------------
+
+## products
+|URL|Description|
+|---|---|
+|POST /products|제품 등록|
+|POST /products/update|제품 수정|
+|POST /products/delete|제품 삭제|
 
 
 
