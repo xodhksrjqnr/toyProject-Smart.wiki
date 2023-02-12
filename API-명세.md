@@ -328,7 +328,7 @@
 
 - 클라이언트에서 사용자의 아이디, 비밀번호, 이메일, 생년월일, 전화번호를 보내줍니다.
 
-Request Parameters
+#### Request Parameters
 |Body|Type|Description|Mandatory|
 |---|---|---|---|
 |nickName|String|사용자의 아이디|Y|
@@ -337,7 +337,7 @@ Request Parameters
 |birthday|String|사용자의 생년월일|N|
 |phoneNumber|String|사용자의 전화번호|N|
 
-Response
+#### Response
 
 회원가입 성공
 ```JSON
@@ -348,13 +348,13 @@ status 201
 
 - 클라이언트에서 사용자의 아이디, 비밀번호를 보내주고, 서버에서 토큰을 클라이언트로 보냅니다.
 
-Request Parameters
+#### Request Parameters
 |Body|Type|Description|Mandatory|
 |---|---|---|---|
 |nickName|String|사용자의 아이디|Y|
 |password|String|사용자의 비밀번호|Y|
 
-Response
+#### Response
 ```JSON
 {
     "nickName": "test",
@@ -367,12 +367,17 @@ Response
 
 - 클라이언트에서 사용자의 로그인 토큰을 인증 헤더에 보내줍니다.
 
-Request Header
+#### Request Header
 |Header|Description|Mandatory|
 |---|---|---|
 |Authorization|사용자의 loginToken|Y|
 
-Response
+#### Request Parameters
+|Parameter|Type|Description| Mandatory |
+|---|---|---|-----------|
+|-|-|-| -         |
+
+#### Response
 
 로그아웃 성공
 ```JSON
@@ -383,12 +388,12 @@ status 200
 
 - 클라이언트에서 사용자의 이메일을 보내줍니다.
 
-Request Parameters
+#### Request Parameters
 |Body|Type|Description|Mandatory|
 |---|---|---|---|
 |email|String|사용자의 이메일|Y|
 
-Response
+#### Response
 
 이메일 인증 성공
 ```JSON
@@ -399,12 +404,12 @@ status 200
 
 - 클라이언트에서 사용자의 이메일을 보내줍니다.
 
-Request Parameters
+#### Request Parameters
 |Body|Type|Description|Mandatory|
 |---|---|---|---|
 |email|String|사용자의 이메일|Y|
 
-Response
+#### Response
 
 이메일 인증 성공
 ```JSON
@@ -415,13 +420,13 @@ status 200
 
 - 클라이언트에서 사용자의 이메일과 아이디를 보내줍니다.
 
-Request Parameters
+#### Request Parameters
 |Body|Type|Description|Mandatory|
 |---|---|---|---|
 |email|String|사용자의 이메일|Y|
 |nickName|String|사용자의 아이디|Y|
 
-Response
+#### Response
 
 이메일, 아이디 인증 성공
 ```JSON
@@ -432,12 +437,17 @@ status 200
 
 - 클라이언트에서 사용자의 리프레시 토큰을 인증 헤더에 보내줍니다.
 
-Request Header
+#### Request Header
 |Header|Description|Mandatory|
 |---|---|---|
 |Authorization|사용자의 refreshToken|Y|
 
-Response
+#### Request Parameters
+|Parameter|Type|Description| Mandatory |
+|---|---|---|-----------|
+|-|-|-| -         |
+
+#### Response
 
 ``` JSON
 {
