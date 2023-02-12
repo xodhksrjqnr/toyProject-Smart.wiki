@@ -341,11 +341,11 @@
 |**POST** /members/certificate/password|비밀번호 찾기|
 |**POST** /members/refresh|토큰 재발행|
 
-- **회원 가입 POST /members/create**
+### **회원 가입 POST /members/create**
 
-클라이언트에서 사용자의 아이디, 비밀번호, 이메일, 생년월일, 전화번호를 보내줍니다.
+- 클라이언트에서 사용자의 아이디, 비밀번호, 이메일, 생년월일, 전화번호를 보내줍니다.
 
-Request Body
+Request Parameters
 |Body|Type|Description|Mandatory|
 |---|---|---|---|
 |nickName|string|사용자의 아이디|Y|
@@ -361,11 +361,11 @@ Response Body
 status 201
 ```
 
-- **로그인 POST /members/login**
+### **로그인 POST /members/login**
 
-클라이언트에서 사용자의 아이디, 비밀번호를 보내주고, 서버에서 토큰을 클라이언트로 보냅니다.
+- 클라이언트에서 사용자의 아이디, 비밀번호를 보내주고, 서버에서 토큰을 클라이언트로 보냅니다.
 
-Request Body
+Request Parameters
 |Body|Type|Description|Mandatory|
 |---|---|---|---|
 |nickName|string|사용자의 아이디|Y|
@@ -380,9 +380,9 @@ Response Body
 }
 ```
 
-- **로그아웃 POST /members/logout**
+### **로그아웃 POST /members/logout**
 
-클라이언트에서 사용자의 로그인 토큰을 인증 헤더에 보내줍니다.
+- 클라이언트에서 사용자의 로그인 토큰을 인증 헤더에 보내줍니다.
 
 Request Header
 |Header|Description|Mandatory|
@@ -396,11 +396,11 @@ Response Body
 status 200
 ```
 
-- **이메일 인증 POST /members/certificate/email**
+### **이메일 인증 POST /members/certificate/email**
 
-클라이언트에서 사용자의 이메일을 보내줍니다.
+- 클라이언트에서 사용자의 이메일을 보내줍니다.
 
-Request Body
+Request Parameters
 |Body|Type|Description|Mandatory|
 |---|---|---|---|
 |email|string|사용자의 이메일|Y|
@@ -412,11 +412,11 @@ Response Body
 status 200
 ```
 
-- **아이디 찾기 POST /members/certificate/nickName**
+### **아이디 찾기 POST /members/certificate/nickName**
 
-클라이언트에서 사용자의 이메일을 보내줍니다.
+- 클라이언트에서 사용자의 이메일을 보내줍니다.
 
-Request Body
+Request Parameters
 |Body|Type|Description|Mandatory|
 |---|---|---|---|
 |email|string|사용자의 이메일|Y|
@@ -428,11 +428,11 @@ Response Body
 status 200
 ```
 
-- **비밀번호 찾기 POST /members/certificate/password**
+### **비밀번호 찾기 POST /members/certificate/password**
 
-클라이언트에서 사용자의 이메일과 아이디를 보내줍니다.
+- 클라이언트에서 사용자의 이메일과 아이디를 보내줍니다.
 
-Request Body
+Request Parameters
 |Body|Type|Description|Mandatory|
 |---|---|---|---|
 |email|string|사용자의 이메일|Y|
@@ -445,9 +445,9 @@ Response Body
 status 200
 ```
 
-- **토큰 재발행 POST /members/refresh**
+### **토큰 재발행 POST /members/refresh**
 
-클라이언트에서 사용자의 리프레시 토큰을 인증 헤더에 보내줍니다.
+- 클라이언트에서 사용자의 리프레시 토큰을 인증 헤더에 보내줍니다.
 
 Request Header
 |Header|Description|Mandatory|
@@ -463,204 +463,3 @@ Response Body
     "refreshToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzbWFydCIsImlhdCI6MTY3NjE5ODEwNiwiZXhwIjoxNjc2MjA1MzA2LCJtZW1iZXJJZCI6IjIifQ.vg4e0ZvvfroIIHctcizH6hTU2lnnRpa3BHwmfNDD7MU"
 }
 ```
-
-
-
-------------------
-
-***
-
-## 회원 단일 조회
-Get : members (Cookie로 회원 정보 조회)
-
-#### Request Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Request Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|memberId|String|Y|memberid||아이디|
-|email|String|Y|test@test.com||이메일|
-|birthday|LocalDate|N|2022.01.01||생일|
-|phone|String|N|01000000000||번호|
-
-#### Response Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-***
-
-## 회원 가입
-Post : members
-
-#### Request Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Request Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|memberId|String|Y|hong11||아이디|
-|password|String|Y|hongpw12||비밀번호|
-|email|String|Y|hong11@naver.com||이메일 인증|
-|birthday|LocalDate|N|2022.01.01||생일|
-|phone|String|N|01000000000||번호|
-
-#### Response Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-***
-
-## 회원 수정
-Post : members/update (Cookie로 회원 정보 조회)
-
-#### Request Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|memberId|String|Y|hong11||아이디|
-|password|String|Y|hongpw12||비밀번호|
-|email|String|Y|hong11@naver.com||이메일 인증|
-|birthday|LocalDate|N|2022.01.01||생일|
-|phone|String|N|01000000000||번호|
-
-#### Request Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-***
-
-## 회원 삭제
-Post : members/delete (Cookie로 회원 정보 조회)
-
-#### Request Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Request Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-***
-
-## 회원 주문 조회
-Get : orders (Cookie로 회원 정보 조회)
-
-#### Request Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Request Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|orderId|Long|Y|1||주문 번호|
-|productId|Long|Y|2||제품 번호|
-|thumbnail|String|Y|/products/code/productName/view/img1.png||제품 썸네일|
-|name|String|Y|nike_edition||제품명|
-|totalPrice|Integer|Y|1000000||총 금액|
-|size|String|Y|s||주문한 사이즈|
-|quantity|Integer|Y|10||수량|
-|deliveryStatus|String|Y|준비중,배송중,도착완료||전달 상태|
-
-#### Response Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-***
-
-## 주문 등록
-Post : orders (Cookie로 회원 정보 조회)
-
-#### Request Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Request Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|productId|Integer|Y|1||제품 번호|
-|quantity|Integer|Y|10||수량|
-|size|String|Y|s||사이즈|
-
-#### Response Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-***
-
-## 주문 취소
-Get : orders/cancel (Cookie로 회원 정보 조회)
-
-#### Request Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Request Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|orderId|Integer|Y|1||주문번호|
-|reason|String|Y|단순 변심||취소사유|
-
-#### Response Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-***
-
-## 주문 반품(환불)
-Get : orders/refund (Cookie로 회원 정보 조회)
-
-#### Request Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Request Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|orderId|Integer|Y|1||주문번호|
-|reason|String|Y|단순 변심||취소사유|
-
-#### Response Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
