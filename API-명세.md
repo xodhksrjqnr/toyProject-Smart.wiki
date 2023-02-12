@@ -348,11 +348,11 @@
 Request Parameters
 |Body|Type|Description|Mandatory|
 |---|---|---|---|
-|nickName|string|사용자의 아이디|Y|
-|password|string|사용자의 비밀번호|Y|
-|email|string|사용자의 이메일|Y|
-|birthday|string|사용자의 생년월일|N|
-|phoneNumber|string|사용자의 전화번호|N|
+|nickName|String|사용자의 아이디|Y|
+|password|String|사용자의 비밀번호|Y|
+|email|String|사용자의 이메일|Y|
+|birthday|String|사용자의 생년월일|N|
+|phoneNumber|String|사용자의 전화번호|N|
 
 Response Body
 
@@ -368,8 +368,8 @@ status 201
 Request Parameters
 |Body|Type|Description|Mandatory|
 |---|---|---|---|
-|nickName|string|사용자의 아이디|Y|
-|password|string|사용자의 비밀번호|Y|
+|nickName|String|사용자의 아이디|Y|
+|password|String|사용자의 비밀번호|Y|
 
 Response Body
 ```JSON
@@ -403,7 +403,7 @@ status 200
 Request Parameters
 |Body|Type|Description|Mandatory|
 |---|---|---|---|
-|email|string|사용자의 이메일|Y|
+|email|String|사용자의 이메일|Y|
 
 Response Body
 
@@ -419,7 +419,7 @@ status 200
 Request Parameters
 |Body|Type|Description|Mandatory|
 |---|---|---|---|
-|email|string|사용자의 이메일|Y|
+|email|String|사용자의 이메일|Y|
 
 Response Body
 
@@ -435,8 +435,8 @@ status 200
 Request Parameters
 |Body|Type|Description|Mandatory|
 |---|---|---|---|
-|email|string|사용자의 이메일|Y|
-|nickName|string|사용자의 아이디|Y|
+|email|String|사용자의 이메일|Y|
+|nickName|String|사용자의 아이디|Y|
 
 Response Body
 
