@@ -422,9 +422,9 @@
 - 클라이언트에서 회원의 로그인 토큰을 인증 헤더에 보내줍니다.
 
 #### Request Header
-|Header| Description             |Mandatory|
-|---|-------------------------|---|
-|Authorization| <type> + 회원의 loginToken |Y|
+|Header| Description                |Mandatory|
+|---|----------------------------|---|
+|Authorization| TokenType + 회원의 loginToken |Y|
 
 #### Request Parameters
 |Parameter|Type|Description| Mandatory |
@@ -506,9 +506,9 @@
 - 클라이언트에서 회원의 리프레시 토큰을 인증 헤더에 보내줍니다.
 
 #### Request Header
-|Header| Description               |Mandatory|
-|---|---------------------------|---|
-|Authorization| <type> + 회원의 refreshToken |Y|
+|Header| Description                  |Mandatory|
+|---|------------------------------|---|
+|Authorization| TokenType + 회원의 refreshToken |Y|
 
 #### Request Parameters
 |Parameter|Type|Description| Mandatory |
@@ -533,21 +533,21 @@
 | 401  | JWT가 존재하지 않습니다. | JWT 인증 오류    |
 |404|존재하지 않는 회원입니다.| JWT 저장 정보 오류 |
 
-## orders
-|API          |Description|
-|--------------|--------------|
-|**GET** /orders|주문 목록 조회|
-|**POST** /orders|주문 등록|
-|**POST** /orders/cancel|주문 취소|
-|**POST** /orders/refund|로그아웃|
+## Orders
+|API          | Description |
+|--------------|-------------|
+|**GET** /orders| 주문 목록 조회    |
+|**POST** /orders| 주문 등록       |
+|**POST** /orders/cancel| 주문 취소       |
+|**POST** /orders/refund| 주문 환불       |
 
 ### **주문 목록 조회 GET /orders**
-- 클라이언트에서 사용자의 로그인 토큰을 인증 헤더로 보내주면, 주문 목록을 조회합니다.
+- 클라이언트에서 회원의 로그인 토큰을 인증 헤더로 보내주면, 회원의 주문 목록을 조회합니다.
 
 #### Request Header
-|Header|Description|Mandatory|
-|--------|-------------|--------|
-|Authorization|사용자의 loginToken|Y|
+|Header| Description                |Mandatory|
+|--------|----------------------------|--------|
+|Authorization| TokenType + 회원의 loginToken |Y|
 
 #### Request Parameters
 |Parameter|Type|Description| Mandatory |
@@ -555,7 +555,6 @@
 |-|-|-| -         |
 
 #### Response
-
 ```JSON
 [
     {
@@ -577,40 +576,50 @@
 ```
 
 #### Result Code
-|Code|Message| Description |
-|---|---|-------------|
-|-|-| -           |
+| Code | Message   | Description  |
+|------|-----------|--------------|
+| 200  | -         | 주문 목록 조회 성공  |
+| 401  |JWT가 만료되었습니다.| JWT 인증 오류    |
+| 401  | JWT의 내용이 잘못되었습니다. | JWT 인증 오류    |
+| 401  | JWT가 존재하지 않습니다. | JWT 인증 오류    |
+| 404  |존재하지 않는 회원입니다.| JWT 저장 정보 오류 |
 
 ### **주문 등록 POST /orders**
-- 클라이언트에서 장바구니 제품을 바디에, 사용자의 로그인 토큰을 인증 헤더로 보내줍니다.
+- 클라이언트에서 장바구니 제품을 바디에, 회원의 로그인 토큰을 인증 헤더로 보내줍니다.
 
 #### Request Header
-|Header|Description|Mandatory|
-|--------|-------------|--------|
-|Authorization|사용자의 loginToken|Y|
+|Header| Description                |Mandatory|
+|--------|----------------------------|--------|
+|Authorization| TokenType + 회원의 loginToken |Y|
 
 #### Request Parameters
-|Parameter|Type|Description| Mandatory |
-|---|---|---|-----------|
-|orderList|Array|장바구니 물품 리스트|Y         |
+| Parameter        | Type    | Description                       | Mandatory |
+|------------------|---------|-----------------------------------|-----------|
+| OrderSaveDto     | Object  | 주문 정보, orderItemSaveDto를 List로 포함 | Y         |
+| OrderItemSaveDto | Object  | 주문 제품 정보, 하위 정보 포함                | Y         |
+| productId        | Long    | 제품 번호                             | Y         |
+| size             | String  | 제품 사이즈                            | Y         |
+| quantity         | Integer | 제품 수량                             | Y         |
 
 #### Response
 ```JSON
-status 200
 ```
 
 #### Result Code
-|Code|Message| Description |
-|---|---|-------------|
-|-|-| -           |
+| Code | Message   | Description  |
+|------|-----------|--------------|
+| 200  | -         | 주문 목록 조회 성공  |
+| 401  |JWT가 만료되었습니다.| JWT 인증 오류    |
+| 401  | JWT의 내용이 잘못되었습니다. | JWT 인증 오류    |
+| 401  | JWT가 존재하지 않습니다. | JWT 인증 오류    |
 
 ### **주문 취소 POST /orders/cancel**
 - 클라이언트에서 주문 제품 번호와 사유를 보내줍니다.
 
 #### Request Header
-|Header|Description|Mandatory|
-|--------|-------------|--------|
-|Authorization|사용자의 loginToken|Y|
+|Header| Description                |Mandatory|
+|--------|----------------------------|--------|
+|Authorization| TokenType + 회원의 loginToken |Y|
 
 #### Request Parameters
 |Parameter|Type|Description| Mandatory |
@@ -620,21 +629,24 @@ status 200
 
 #### Response
 ```JSON
-status 200
 ```
 
 #### Result Code
-|Code|Message| Description |
-|---|---|-------------|
-|-|-| -           |
+| Code | Message   | Description |
+|------|-----------|-------------|
+| 200  | -         | 주문 취소 성공    |
+| 401  |JWT가 만료되었습니다.| JWT 인증 오류   |
+| 401  | JWT의 내용이 잘못되었습니다. | JWT 인증 오류   |
+| 401  | JWT가 존재하지 않습니다. | JWT 인증 오류   |
+| 404  |존재하지 않는 주문 아이템입니다.| 주문 제품 입력 정보 오류 |
 
 ### **주문 환불 POST /orders/refund**
 - 클라이언트에서 클라이언트에서 주문 제품 번호와 사유를 보내줍니다.
 
 #### Request Header
-|Header|Description|Mandatory|
-|--------|-------------|--------|
-|Authorization|사용자의 loginToken|Y|
+|Header| Description                |Mandatory|
+|--------|----------------------------|--------|
+|Authorization| TokenType + 회원의 loginToken |Y|
 
 #### Request Parameters
 |Parameter|Type|Description| Mandatory |
@@ -644,10 +656,13 @@ status 200
 
 #### Response
 ```JSON
-status 200
 ```
 
 #### Result Code
-|Code|Message| Description |
-|---|---|-------------|
-|-|-| -           |
+| Code | Message   | Description    |
+|------|-----------|----------------|
+| 200  | -         | 주문 환불 성공       |
+| 401  |JWT가 만료되었습니다.| JWT 인증 오류      |
+| 401  | JWT의 내용이 잘못되었습니다. | JWT 인증 오류      |
+| 401  | JWT가 존재하지 않습니다. | JWT 인증 오류      |
+| 404  |존재하지 않는 주문 아이템입니다.| 주문 제품 입력 정보 오류 |
