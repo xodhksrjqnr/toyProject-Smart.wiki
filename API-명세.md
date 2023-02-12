@@ -1,3 +1,335 @@
+## Category
+
+|API| Descriptions            |비고|
+|---|----------------|---|
+| GET : /category |카테고리 전체 조회||
+
+### 카테고리 전체 조회 GET : /category
+- 유효한 전체 카테고리 정보를 조회합니다.
+
+#### Request Parameters
+|Parameter|Type|Description|
+|---|---|---|
+|-|-|-|
+
+#### Response
+```json
+[
+    {
+        "category": {
+            "id": 1,
+            "name": "상의",
+            "code": "A"
+        },
+        "categoryItem": [
+            {
+                "id": 1,
+                "name": "후드 티셔츠",
+                "code": "01",
+                "parentCode": "A"
+            },
+            {
+                "id": 2,
+                "name": "맨투맨",
+                "code": "02",
+                "parentCode": "A"
+            }
+        ]
+    }, ...
+]
+```
+
+#### Result Code
+|Code|Message|Description|
+|---|---|---|
+|200|-|전체 카테고리 정보 조회 성공|
+
+***
+
+## Products
+|API| Descriptions            |비고|
+|---|----------------|---|
+|GET : /products/{productId}|제품 단일 조회||
+|GET : /products?page={}&size={}&sort={}|제품 전체 조회||
+|GET : /products?page={}&size={}&sort={}&search={}&code={}|제품 리스트 필터 조회||
+|POST : /products|제품 등록||
+|POST : /products|제품 수정||
+|POST : /products/{productId}/delete|제품 삭제||
+
+### 제품 단일 조회 GET : /products{productId}
+- 제품의 id를 이용해 제품 하나의 상세 정보를 조회합니다.
+
+#### Request Parameters
+|Parameter|Type|Description|
+|---|---|---|
+|productId|Long|제품번호|
+
+#### Response
+```json
+{
+    "productId": 1,
+    "imgFiles": [
+        "http://113.30.39.238:7070/images/products/D01W/구두1.jpeg932D/view/0706fa32-727b-44ce-a48f-ef217a2a4d6b.jpeg"
+    ],
+    "name": "구두1.jpeg932D",
+    "price": 40000,
+    "code": "D01W",
+    "size": "s,m,l,xl,xxl",
+    "detailInfo": "http://113.30.39.238:7070/images/products/D01W/구두1.jpeg932D/f3d0fc51-c6ca-425d-b04b-7b74b3f3f73a.jpeg"
+}
+```
+
+#### Result Code
+|Code|Message|Description|
+|---|---|---|
+|200|-|제품 정보 조회 성공|
+|404|존재하지 않거나 삭제된 제품입니다.|제품 조회 실패|
+
+### 제품 전체 조회 GET : /products?page={}&size={}&sort={}
+- 페이지 번호, 페이지에 표시할 개수, 정렬 기준을 이용해 size만큼의 제품 정보와 유효한 페이지 정보를 조회합니다.
+
+#### Request Parameters
+|Parameter|Type|Description|
+|---|---|---|
+|page|Integer|요청 페이지 index, default=0|
+|size|Integer|페이지 내 표시 제품 개수, default=20|
+|sort|Sort|정렬 조건|
+
+#### Response
+```json
+{
+    "content": [
+        {
+            "productId": 1,
+            "imgFiles": [
+                "http://113.30.39.238:7070/images/products/D01W/구두1.jpeg932D/view/0706fa32-727b-44ce-a48f-ef217a2a4d6b.jpeg"
+            ],
+            "name": "구두1.jpeg932D",
+            "price": 40000,
+            "code": "D01W",
+            "size": "s,m,l,xl,xxl",
+            "detailInfo": "http://113.30.39.238:7070/images/products/D01W/구두1.jpeg932D/f3d0fc51-c6ca-425d-b04b-7b74b3f3f73a.jpeg"
+        },
+        {
+            "productId": 2,
+            "imgFiles": [
+                "http://113.30.39.238:7070/images/products/D01M/구두2.jpeg166D/view/2f4c8a7a-b3f6-4276-9721-b7c99e3286a0.jpeg"
+            ],
+            "name": "구두2.jpeg166D",
+            "price": 40000,
+            "code": "D01M",
+            "size": "s,m,l,xl,xxl",
+            "detailInfo": "http://113.30.39.238:7070/images/products/D01M/구두2.jpeg166D/cb60254c-f1e2-4aba-b24a-4c6ee052c2d5.jpeg"
+        },
+        {
+            "productId": 3,
+            "imgFiles": [
+                "http://113.30.39.238:7070/images/products/D01W/구두3.jpeg357D/view/e9dbf97f-9011-4116-afdc-0d962d3ed1a5.jpeg"
+            ],
+            "name": "구두3.jpeg357D",
+            "price": 50000,
+            "code": "D01W",
+            "size": "s,m,l,xl,xxl",
+            "detailInfo": "http://113.30.39.238:7070/images/products/D01W/구두3.jpeg357D/38f13916-26e8-4ee9-a992-4a9c44612832.jpeg"
+        }
+    ],
+    "pageable": {
+        "sort": {
+            "unsorted": true,
+            "sorted": false,
+            "empty": true
+        },
+        "pageNumber": 0,
+        "pageSize": 3,
+        "offset": 0,
+        "paged": true,
+        "unpaged": false
+    },
+    "totalPages": 27,
+    "totalElements": 80,
+    "last": false,
+    "numberOfElements": 3,
+    "size": 3,
+    "first": true,
+    "sort": {
+        "unsorted": true,
+        "sorted": false,
+        "empty": true
+    },
+    "number": 0,
+    "empty": false
+}
+```
+
+#### Result Code
+|Code|Message|Description|
+|---|---|---|
+|200|-|제품 전체 조회 성공|
+|404|존재하지 않거나 삭제된 제품입니다.|제품 전체 조회 실패|
+
+### 제품 필터 조회 GET : /products?page={}&size={}&sort={}&search={}&code={}
+- 제품 전체 조회에 검색어와 카테고리 정보가 추가된 형태입니다. 제품 정보 조회시 검색어와 카테고리 정보를 반영합니다.
+
+#### Request Parameters
+|Parameter|Type|Description|
+|---|---|---|
+|page|Integer|요청 페이지 index, default=0|
+|size|Integer|페이지 내 표시 제품 개수, default=0|
+|sort|Sort|정렬 조건|
+|search|String|검색어, default=""|
+|code|String|제품 분류 번호, default=""|
+
+#### Response
+- search=구
+```json
+{
+    "content": [
+        {
+            "productId": 1,
+            "imgFiles": [
+                "http://113.30.39.238:7070/images/products/D01W/구두1.jpeg932D/view/0706fa32-727b-44ce-a48f-ef217a2a4d6b.jpeg"
+            ],
+            "name": "구두1.jpeg932D",
+            "price": 40000,
+            "code": "D01W",
+            "size": "s,m,l,xl,xxl",
+            "detailInfo": "http://113.30.39.238:7070/images/products/D01W/구두1.jpeg932D/f3d0fc51-c6ca-425d-b04b-7b74b3f3f73a.jpeg"
+        },
+        {
+            "productId": 2,
+            "imgFiles": [
+                "http://113.30.39.238:7070/images/products/D01M/구두2.jpeg166D/view/2f4c8a7a-b3f6-4276-9721-b7c99e3286a0.jpeg"
+            ],
+            "name": "구두2.jpeg166D",
+            "price": 40000,
+            "code": "D01M",
+            "size": "s,m,l,xl,xxl",
+            "detailInfo": "http://113.30.39.238:7070/images/products/D01M/구두2.jpeg166D/cb60254c-f1e2-4aba-b24a-4c6ee052c2d5.jpeg"
+        },
+        {
+            "productId": 3,
+            "imgFiles": [
+                "http://113.30.39.238:7070/images/products/D01W/구두3.jpeg357D/view/e9dbf97f-9011-4116-afdc-0d962d3ed1a5.jpeg"
+            ],
+            "name": "구두3.jpeg357D",
+            "price": 50000,
+            "code": "D01W",
+            "size": "s,m,l,xl,xxl",
+            "detailInfo": "http://113.30.39.238:7070/images/products/D01W/구두3.jpeg357D/38f13916-26e8-4ee9-a992-4a9c44612832.jpeg"
+        }
+    ],
+    "pageable": {
+        "sort": {
+            "unsorted": true,
+            "sorted": false,
+            "empty": true
+        },
+        "pageNumber": 0,
+        "pageSize": 3,
+        "offset": 0,
+        "paged": true,
+        "unpaged": false
+    },
+    "totalPages": 27,
+    "totalElements": 80,
+    "last": false,
+    "numberOfElements": 3,
+    "size": 3,
+    "first": true,
+    "sort": {
+        "unsorted": true,
+        "sorted": false,
+        "empty": true
+    },
+    "number": 0,
+    "empty": false
+}
+```
+
+#### Result Code
+|Code|Message|Description|
+|---|---|---|
+|200|-|제품 필터 조회 성공|
+|404|존재하지 않거나 삭제된 제품입니다.|제품 필터 조회 실패|
+
+### 제품 등록 POST : /products
+- 제품 정보를 등록합니다.
+
+#### Request Parameters
+|Parameter|Type|Description|
+|---|---|---|
+|imgFiles|MultipartFile|제품 이미지 파일, 최소 1개 이상|
+|name|String|제품명|
+|price|Integer|제품 가격|
+|code|String|제품 분류 번호|
+|detailInfo|String|제품 상세설명 이미지 파일, 최소 1개 이상|
+|size|String|사이즈 정보|
+
+#### Response
+```json
+81
+```
+
+#### Result Code
+|Code|Message|Description|
+|---|---|---|
+|200|-|제품 등록 성공|
+|400|제품 분류번호가 필요합니다.|제품 등록 정보 오류|
+|400|중복된 제품 이름입니다.|제품 등록 정보 오류|
+|400|가격은 0원 이상이어야 합니다.|제품 등록 정보 오류|
+|400|제품 이름이 필요합니다.|제품 등록 정보 오류|
+|400|등록할 이미지가 필요합니다.|제품 등록 정보 오류|
+|400|제품 분류번호가 필요합니다.|제품 수정 정보 오류|
+
+
+### 제품 수정 POST : /products/update
+- 제품 정보를 수정합니다.
+
+#### Request Parameters
+|Parameter|Type|Description|
+|---|---|---|
+|productId|Long|제품 번호, hidden|
+|imgFiles|MultipartFile|제품 이미지 파일, 최소 1개 이상|
+|name|String|제품명|
+|price|Integer|제품 가격|
+|code|String|제품 분류 번호|
+|detailInfo|String|제품 상세설명 이미지 파일, 최소 1개 이상|
+|size|String|사이즈 정보|
+
+#### Response
+```json
+81
+```
+
+#### Result Code
+|Code|Message|Description|
+|---|---|---|
+|200|-|제품 수정 성공|
+|400|제품 분류번호가 필요합니다.|제품 수정 정보 오류|
+|400|중복된 제품 이름입니다.|제품 수정 정보 오류|
+|400|가격은 0원 이상이어야 합니다.|제품 수정 정보 오류|
+|400|제품 이름이 필요합니다.|제품 수정 정보 오류|
+|400|등록할 이미지가 필요합니다.|제품 수정 정보 오류|
+|400|제품 분류번호가 필요합니다.|제품 수정 정보 오류|
+
+### 제품 삭제 POST : /products/{productId}/delete
+- 제품을 삭제합니다.
+
+#### Request Parameters
+|Parameter|Type|Description|
+|---|---|---|
+|productId|Long|제품 번호|
+
+#### Response
+```json
+
+```
+
+#### Result Code
+|Code|Message|Description|
+|---|---|---|
+|200|-|제품 삭제 성공|
+
 ## Members
 |URL|Description|
 |---|---|
@@ -135,221 +467,6 @@ Response Body
 
 
 ------------------
-
-## products
-|URL|Description|
-|---|---|
-|Get /products/filter?page=0&size=20&sort='id,DESC'&search='후드'&code='A'|제품 조회|
-|POST /products|제품 등록|
-|POST /products/update|제품 수정|
-|POST /products/delete|제품 삭제|
-
-
-
-
-
-
-## 카테고리
-Get : category
-
-#### Request Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Request Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|Category|||||카테고리|
-|id|Long|Y|1||번호|
-|name|String|Y|상의||이름|
-|code|String|Y|A||코드|
-|||||||
-|CategoryItem|||||상세카테고리|
-|id|Long|Y|1||번호|
-|name|String|Y|맨투맨||이름|
-|code|String|Y|02||코드|
-|parentCode|String|Y|A||상위 코드|
-
-#### Response Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-***
-
-## 제품 단일 조회
-Get : products/{productId}
-
-#### Request Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|id|Long|Yes|products/1||제품번호|
-
-#### Request Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|id|Long|Y|1||제품번호|
-|imgFiles|String[]|Y|/products/code/productName/view/img1.png||제품 이미지 경로|
-|name|String|Y|nike_edition||제품명|
-|price|Integer|Y|1000000||제품 가격|
-|code|String|Y|A01W||제품 분류번호|
-|detailInfo|String|Y|/products/code/productName/detailInfo.png||제품 상세정보 이미지 경로|
-|size||Y|s,m,l||사이즈 정보|
-
-#### Response Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-***
-
-## 제품 전체 조회
-Get: products?page={}&size={}&sort={}
-
-#### Request Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|page|Integer|N|page=0|0|요청 페이지 index|
-|size|Integer|N|size=5|0|페이지 내 제품 개수|
-|sort|Sort|N|sort='id,desc'|'id,asc'|정렬 조건|
-
-#### Request Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|id|Long|Y|1||제품번호|
-|imgFiles|String[]|Y|/products/code/productName/view/img1.png||제품 이미지 경로|
-|name|String|Y|nike_edition||제품명|
-|price|Integer|Y|1000000||제품 가격|
-|code|String|Y|A01W||제품 분류번호|
-|detailInfo|String|Y|/products/code/productName/detailInfo.png||제품 상세정보 이미지 경로|
-|size||Y|s,m,l||사이즈 정보|
-
-#### Response Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-***
-
-## 제품 리스트 필터 조회
-Get: products?page={}&size={}&page={}&sort={}&search={}&code={}
-
-#### Request Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|page|Integer|N|page=0|0|요청 페이지 index|
-|size|Integer|N|size=5|0|페이지 내 제품 개수|
-|sort|Sort|N|sort='id,desc'|'id,asc'|정렬 조건|
-|code|Integer|N|code=A01M|""|카테고리 검색|
-|search|Integer|N|search=맨투맨|""|제품명 검색|
-
-#### Request Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|id|Long|Y|1||제품번호|
-|imgFiles|String[]|Y|/products/code/productName/view/img1.png||제품 이미지 경로|
-|name|String|Y|nike_edition||제품명|
-|price|Integer|Y|1000000||제품 가격|
-|code|String|Y|A01W||제품 분류번호|
-|detailInfo|String|Y|/products/code/productName/detailInfo.png||제품 상세정보 이미지 경로|
-|size||Y|s,m,l||사이즈 정보|
-
-#### Response Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-***
-
-## 제품 등록
-Post : products
-
-#### Request Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Request Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|imgFiles|imgFiles|Y|img1.png||제품 이미지 파일|
-|name|String|Y|product1||제품명|
-|price|Integer|Y|1000||제품 가격|
-|code|String|Y|A01M||제품 분류번호|
-|detailInfo|String|Y|detailInfo.png||제품 상세설명 이미지 파일|
-|size||Y|s,m,l||사이즈 정보|
-
-#### Response Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|id|Long|Y|1||등록한 제품 번호|
-
-#### Response Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-***
-
-## 제품 수정
-Post : products/update
-
-#### Request Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|id|Long|Yes|products/1||제품번호|
-
-#### Request Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|id|Long|Y|1||제품 번호, hidden|
-|imgFiles|imgFiles|Y|img1.png||제품 이미지 파일|
-|name|String|Y|product1||제품명|
-|price|Integer|Y|1000||제품 가격|
-|code|String|Y|A01M||제품 분류번호|
-|detailInfo|String|Y|detailInfo.png||제품 상세설명 이미지 파일|
-|size||Y|s,m,l||사이즈 정보|
-
-#### Response Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|id|Long|Y|1||제품 번호|
-
-#### Response Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-***
-
-## 제품 삭제
-Post : products/{productId}/delete
-
-#### Request Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-|id|Long|Y|1||제거할 제품 번호|
-
-#### Request Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Body
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
-
-#### Response Param
-|Name|Type|Mandatory|Example|Default|Description|
-|---|---|---|---|---|---|
 
 ***
 
