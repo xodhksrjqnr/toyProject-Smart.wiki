@@ -446,3 +446,107 @@ Response
     "refreshToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzbWFydCIsImlhdCI6MTY3NjE5ODEwNiwiZXhwIjoxNjc2MjA1MzA2LCJtZW1iZXJJZCI6IjIifQ.vg4e0ZvvfroIIHctcizH6hTU2lnnRpa3BHwmfNDD7MU"
 }
 ```
+
+----------
+
+## orders
+|API          |Description|
+|--------------|--------------|
+|**GET** /orders|주문 목록 조회|
+|**POST** /orders|주문 등록|
+|**POST** /orders/cancel|주문 취소|
+|**POST** /orders/refund|로그아웃|
+
+### **주문 목록 조회 GET /orders**
+- 클라이언트에서 사용자의 로그인 토큰을 인증 헤더로 보내주면, 주문 목록을 조회합니다.
+
+#### Request Header
+|Header|Description|Mandatory|
+|--------|-------------|--------|
+|Authorization|사용자의 loginToken|Y|
+
+#### Request Parameters
+|Parameter|Type|Description| Mandatory |
+|---|---|---|-----------|
+|-|-|-| -         |
+
+#### Response
+
+```JSON
+[
+    {
+        "orderId": 1,
+        "orderItemInfoDtoList": [
+            {
+                "productId": 80,
+                "orderItemId": 1,
+                "thumbnail": "http://113.30.39.238:7070/images/products/A01M/회색 후드 티셔츠10.jpeg23A/view/cb42d1a9-bf36-483a-8a15-0794afbc342c.jpeg",
+                "name": "회색 후드 티셔츠10.jpeg23A",
+                "size": "s",
+                "quantity": 1,
+                "price": 30000,
+                "deliveryStatus": "대기중"
+            }
+        ]
+    }
+]
+```
+
+### **주문 등록 POST /orders**
+- 클라이언트에서 장바구니 제품을 바디에, 사용자의 로그인 토큰을 인증 헤더로 보내줍니다.
+
+#### Request Header
+|Header|Description|Mandatory|
+|--------|-------------|--------|
+|Authorization|사용자의 loginToken|Y|
+
+#### Request Parameters
+|Parameter|Type|Description| Mandatory |
+|---|---|---|-----------|
+|orderList|Array|장바구니 물품 리스트|Y         |
+
+#### Response
+```JSON
+status 200
+```
+
+### **주문 취소 POST /orders/cancel**
+- 클라이언트에서 주문 제품 번호와 사유를 보내줍니다.
+
+#### Request Header
+|Header|Description|Mandatory|
+|--------|-------------|--------|
+|Authorization|사용자의 loginToken|Y|
+
+#### Request Parameters
+|Parameter|Type|Description| Mandatory |
+|---|---|---|-----------|
+|orderItemId|Integer|주문 제품 번호|Y         |
+|reason|String|취소 사유|Y         |
+
+#### Response
+```JSON
+status 200
+```
+
+### **주문 환불 POST /orders/refund**
+- 클라이언트에서 클라이언트에서 주문 제품 번호와 사유를 보내줍니다.
+
+#### Request Header
+|Header|Description|Mandatory|
+|--------|-------------|--------|
+|Authorization|사용자의 loginToken|Y|
+
+#### Request Parameters
+|Parameter|Type|Description| Mandatory |
+|---|---|---|-----------|
+|orderItemId|Integer|주문 아이템 번호|Y         |
+|reason|String|환불 사유|Y         |
+
+#### Response
+```JSON
+status 200
+```
+
+
+
