@@ -1,13 +1,26 @@
 ## Members
 |URL|Description|
 |---|---|
-|POST /members/create|회원 가입|
-|POST /members/login|로그인|
-|POST /members/logout|로그아웃|
-|POST /members/certificate/email|이메일 인증|
-|POST /members/certificate/nickName|아이디 찾기|
-|POST /members/certificate/password|비밀번호 찾기|
-|POST /members/refresh|토큰 재발행|
+|**POST** /members/create|회원 가입|
+|**POST** /members/login|로그인|
+|**POST** /members/logout|로그아웃|
+|**POST** /members/certificate/email|이메일 인증|
+|**POST** /members/certificate/nickName|아이디 찾기|
+|**POST** /members/certificate/password|비밀번호 찾기|
+|**POST** /members/refresh|토큰 재발행|
+
+**회원 가입 POST /members/create**
+
+Request Body
+|Body|Type|Description|Mandatory|
+|---|---|---|---|
+|nickName|string|사용자의 아이디|Y|
+|password|string|사용자의 비밀번호|Y|
+|email|string|사용자의 이메일|Y|
+|birthday|string|사용자의 생년월일|N|
+|phoneNumber|string|사용자의 아이디|N|
+
+
 
 ------------------
 
