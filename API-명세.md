@@ -1,16 +1,16 @@
 ## Category
 
-|API| Descriptions            |비고|
-|---|----------------|---|
-| GET : /category |카테고리 전체 조회||
+|API| Descriptions            |
+|---|----------------|
+| GET /category |카테고리 전체 조회|
 
-### 카테고리 전체 조회 GET : /category
+### 카테고리 전체 조회 GET /category
 - 유효한 전체 카테고리 정보를 조회합니다.
 
 #### Request Parameters
-|Parameter|Type|Description|
-|---|---|---|
-|-|-|-|
+|Parameter|Type|Description| Mandatory |
+|---|---|---|-----------|
+|-|-|-| -         |
 
 #### Response
 ```json
@@ -47,22 +47,22 @@
 ***
 
 ## Products
-|API| Descriptions            |비고|
-|---|----------------|---|
-|GET : /products/{productId}|제품 단일 조회||
-|GET : /products?page={}&size={}&sort={}|제품 전체 조회||
-|GET : /products?page={}&size={}&sort={}&search={}&code={}|제품 리스트 필터 조회||
-|POST : /products|제품 등록||
-|POST : /products|제품 수정||
-|POST : /products/{productId}/delete|제품 삭제||
+|API| Descriptions            |
+|---|----------------|
+|GET /products/{productId}|제품 단일 조회|
+|GET /products?page={}&size={}&sort={}|제품 전체 조회|
+|GET /products?page={}&size={}&sort={}&search={}&code={}|제품 리스트 필터 조회|
+|POST /products|제품 등록|
+|POST /products|제품 수정|
+|POST /products/{productId}/delete|제품 삭제|
 
-### 제품 단일 조회 GET : /products{productId}
+### 제품 단일 조회 GET /products{productId}
 - 제품의 id를 이용해 제품 하나의 상세 정보를 조회합니다.
 
 #### Request Parameters
-|Parameter|Type|Description|
-|---|---|---|
-|productId|Long|제품번호|
+|Parameter|Type|Description| Mandatory |
+|---|---|---|-----------|
+|productId|Long|제품번호| Y         |
 
 #### Response
 ```json
@@ -85,15 +85,15 @@
 |200|-|제품 정보 조회 성공|
 |404|존재하지 않거나 삭제된 제품입니다.|제품 조회 실패|
 
-### 제품 전체 조회 GET : /products?page={}&size={}&sort={}
+### 제품 전체 조회 GET /products?page={}&size={}&sort={}
 - 페이지 번호, 페이지에 표시할 개수, 정렬 기준을 이용해 size만큼의 제품 정보와 유효한 페이지 정보를 조회합니다.
 
 #### Request Parameters
-|Parameter|Type|Description|
-|---|---|---|
-|page|Integer|요청 페이지 index, default=0|
-|size|Integer|페이지 내 표시 제품 개수, default=20|
-|sort|Sort|정렬 조건|
+|Parameter|Type| Description    | Mandatory |
+|---|---|----------------|-----------|
+|page|Integer| 요청 페이지 번호      | N         |
+|size|Integer| 페이지 내 표시 제품 개수 | N         |
+|sort|Sort| 정렬 조건          | N         |
 
 #### Response
 ```json
@@ -167,17 +167,17 @@
 |200|-|제품 전체 조회 성공|
 |404|존재하지 않거나 삭제된 제품입니다.|제품 전체 조회 실패|
 
-### 제품 필터 조회 GET : /products?page={}&size={}&sort={}&search={}&code={}
+### 제품 필터 조회 GET /products?page={}&size={}&sort={}&search={}&code={}
 - 제품 전체 조회에 검색어와 카테고리 정보가 추가된 형태입니다. 제품 정보 조회시 검색어와 카테고리 정보를 반영합니다.
 
 #### Request Parameters
-|Parameter|Type|Description|
-|---|---|---|
-|page|Integer|요청 페이지 index, default=0|
-|size|Integer|페이지 내 표시 제품 개수, default=0|
-|sort|Sort|정렬 조건|
-|search|String|검색어, default=""|
-|code|String|제품 분류 번호, default=""|
+|Parameter|Type| Description    | Mandatory |
+|---|---|----------------|-----------|
+|page|Integer| 요청 페이지 번호      | N         |
+|size|Integer| 페이지 내 표시 제품 개수 | N         |
+|sort|Sort| 정렬 조건          | N         |
+|search|String| 검색어            | N         |
+|code|String| 제품 분류 번호       | N         |
 
 #### Response
 - search=구
@@ -252,18 +252,18 @@
 |200|-|제품 필터 조회 성공|
 |404|존재하지 않거나 삭제된 제품입니다.|제품 필터 조회 실패|
 
-### 제품 등록 POST : /products
+### 제품 등록 POST /products
 - 제품 정보를 등록합니다.
 
 #### Request Parameters
-|Parameter|Type|Description|
-|---|---|---|
-|imgFiles|MultipartFile|제품 이미지 파일, 최소 1개 이상|
-|name|String|제품명|
-|price|Integer|제품 가격|
-|code|String|제품 분류 번호|
-|detailInfo|String|제품 상세설명 이미지 파일, 최소 1개 이상|
-|size|String|사이즈 정보|
+|Parameter|Type| Description    | Mandatory |
+|---|---|----------------|-----------|
+|imgFiles|MultipartFile| 제품 이미지 파일      | Y         |
+|name|String| 제품명            | Y         |
+|price|Integer| 제품 가격, 0원 이상   | Y         |
+|code|String| 제품 분류 번호       | Y         |
+|detailInfo|String| 제품 상세설명 이미지 파일 | Y         |
+|size|String| 사이즈 정보         | Y         |
 
 #### Response
 ```json
@@ -282,23 +282,22 @@
 |400|제품 분류번호가 필요합니다.|제품 수정 정보 오류|
 
 
-### 제품 수정 POST : /products/update
+### 제품 수정 POST /products/update
 - 제품 정보를 수정합니다.
 
 #### Request Parameters
-|Parameter|Type|Description|
-|---|---|---|
-|productId|Long|제품 번호, hidden|
-|imgFiles|MultipartFile|제품 이미지 파일, 최소 1개 이상|
-|name|String|제품명|
-|price|Integer|제품 가격|
-|code|String|제품 분류 번호|
-|detailInfo|String|제품 상세설명 이미지 파일, 최소 1개 이상|
-|size|String|사이즈 정보|
+|Parameter|Type| Description    | Mandatory |
+|---|---|----------------|-----------|
+|productId|Long| 제품 번호, hidden  | Y         |
+|imgFiles|MultipartFile| 제품 이미지 파일      | Y         |
+|name|String| 제품명            | Y         |
+|price|Integer| 제품 가격, 0원 이상   | Y         |
+|code|String| 제품 분류 번호       | Y         |
+|detailInfo|String| 제품 상세설명 이미지 파일 | Y         |
+|size|String| 사이즈 정보         | Y         |
 
 #### Response
 ```json
-81
 ```
 
 #### Result Code
@@ -311,24 +310,6 @@
 |400|제품 이름이 필요합니다.|제품 수정 정보 오류|
 |400|등록할 이미지가 필요합니다.|제품 수정 정보 오류|
 |400|제품 분류번호가 필요합니다.|제품 수정 정보 오류|
-
-### 제품 삭제 POST : /products/{productId}/delete
-- 제품을 삭제합니다.
-
-#### Request Parameters
-|Parameter|Type|Description|
-|---|---|---|
-|productId|Long|제품 번호|
-
-#### Response
-```json
-
-```
-
-#### Result Code
-|Code|Message|Description|
-|---|---|---|
-|200|-|제품 삭제 성공|
 
 -------
 
