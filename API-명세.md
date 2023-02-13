@@ -1,6 +1,6 @@
 ## Category
 
-| API               | Descriptions            |
+| URL               | Descriptions            |
 |-------------------|----------------|
 | **GET** /category |카테고리 전체 조회|
 
@@ -52,7 +52,7 @@
 ***
 
 ## Products
-| API                                                         | Descriptions            |
+| URL                                                         | Descriptions            |
 |-------------------------------------------------------------|----------------|
 | **GET** /products/{productId}                               |제품 단일 조회|
 | **GET** /products?page={}&size={}&sort={}                   |제품 전체 조회|
@@ -344,7 +344,7 @@
 -------
 
 ## Members
-| API                                    |Description|
+| URL                                    |Description|
 |----------------------------------------|---|
 | **POST** /members/create               |회원가입|
 | **POST** /members/login                |로그인|
@@ -534,7 +534,7 @@
 |404|존재하지 않는 회원입니다.| JWT 저장 정보 오류 |
 
 ## Orders
-|API          | Description |
+|URL          | Description |
 |--------------|-------------|
 |**GET** /orders| 주문 목록 조회    |
 |**POST** /orders| 주문 등록       |
