@@ -22,6 +22,6 @@
 - [OrderItem](https://develop-library.tistory.com/79)
 - [Order](https://develop-library.tistory.com/80)
 - [Member](https://develop-library.tistory.com/81)
-- [Product]()
+- [Product](https://develop-library.tistory.com/84)
 - [Category](https://develop-library.tistory.com/82)
 - [CategoryItem](https://develop-library.tistory.com/83)
